@@ -989,6 +989,9 @@ const handleDownloadUpcomingBlocks = () => {
           ? `${formatTime(block.AvailedTimeFrom)} to ${formatTime(block.AvailedTimeTo)}`
           : "Not Available",
         "Status": statusLabel,
+        "Remarks": block.requestremarks || "-",
+        "SM Rejection Remarks":
+          block.overAllStatus === "SM Rejected" ? block.smRemarks || "-" : "-",
         "Station ID": block.stationId || "N/A",
         "Duration": block.Duration || "N/A",
         "Section": block.Section || "N/A",
@@ -1011,9 +1014,9 @@ const handleDownloadUpcomingBlocks = () => {
     worksheet["!cols"] = [
       { wch: 15 }, { wch: 12 }, { wch: 15 }, { wch: 25 }, { wch: 12 },
       { wch: 12 }, { wch: 30 }, { wch: 25 }, { wch: 25 }, { wch: 25 },
-      { wch: 35 }, { wch: 15 }, { wch: 10 }, { wch: 15 }, { wch: 20 },
-      { wch: 15 }, { wch: 20 }, { wch: 25 }, { wch: 25 }, { wch: 15 },
-      { wch: 15 }, { wch: 15 }, { wch: 15 }
+      { wch: 35 }, { wch: 40 }, { wch: 45 }, { wch: 15 }, { wch: 10 },
+      { wch: 15 }, { wch: 20 }, { wch: 15 }, { wch: 20 }, { wch: 25 },
+      { wch: 25 }, { wch: 15 }, { wch: 15 }, { wch: 15 }, { wch: 15 }
     ];
 
     XLSX.utils.book_append_sheet(workbook, worksheet, "Filtered Blocks");
@@ -3249,12 +3252,13 @@ const handleDownloadUpcomingBlocks = () => {
                   <th className="border-2 border-black px-1 md:px-2 py-2">Availed time</th>
                   <th className="border-2 border-black px-1 md:px-2 py-2">Status</th>
                   <th className="border-2 border-black px-1 md:px-2 py-2">Remarks</th>
+                  <th className="border-2 border-black px-1 md:px-2 py-2">SM Rejection Remarks</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredUpcomingBlocks.length === 0 ? (
                   <tr className="bg-white">
-                    <td colSpan={11} className="text-center py-4 text-black">
+                    <td colSpan={14} className="text-center py-4 text-black">
                       No data found.
                     </td>
                   </tr>
@@ -3349,6 +3353,9 @@ const handleDownloadUpcomingBlocks = () => {
                         </td>
                         <td className="border-2 border-black px-1 md:px-2 py-2 text-black text-[10px] md:text-[14px]">
                           {block.requestremarks || "-"}
+                        </td>
+                        <td className="border-2 border-black px-1 md:px-2 py-2 text-black text-[10px] md:text-[14px]">
+                          {block.overAllStatus === "SM Rejected" ? block.smRemarks || "-" : "-"}
                         </td>
                       </tr>
                     );
