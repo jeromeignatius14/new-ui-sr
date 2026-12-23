@@ -55,10 +55,21 @@ export default function EditRequestsPage() {
         "Block Closed",
         "All Closures Submitted",
         "SM Rejected",
+        "Pending Concurrences",
+        "Pending SM Approval",
+        "Pending TRD Controller Permit",
+        "SM Approved",
     ];
+    // Once a block is sanctioned (or applied to the SM) it can no longer be
+    // edited or cancelled here: the way out is Exit Without Availing, or the
+    // SM rejecting it. The flags are checked as well as the status, because the
+    // availing statuses were missing from the list above and applied blocks
+    // reappeared here with Cancel enabled.
     let userRequests = allRequests.filter((req: any) => {
         const blockDate = new Date(req.date);
-        return (req.userId === userId) && (blockDate >= now) && !POST_SANCTION_STATUSES.includes(req.overAllStatus);
+        return (req.userId === userId) && (blockDate >= now)
+            && !req.isSanctioned && !req.availAppliedAt
+            && !POST_SANCTION_STATUSES.includes(req.overAllStatus);
     });
     userRequests = userRequests.sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
 

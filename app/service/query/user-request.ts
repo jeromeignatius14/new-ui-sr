@@ -44,6 +44,7 @@ export interface RequestItem {
   sntDisconnectionAssignTo: any;
   divisionId: any;
   isSanctioned: boolean;
+  availAppliedAt?: string | null;
   adjacentLinesAffected: string;
   id: string;
   date: string;

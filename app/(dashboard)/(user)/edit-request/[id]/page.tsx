@@ -83,6 +83,8 @@ export default function CreateBlockRequestPage() {
   const { data: session } = useSession({ required: true });
   const mutation = useUpdateUserRequest(params.id as string);
   const deleteMutation = useDeleteUserRequest();
+  // Sanctioned or applied blocks are locked: the backend refuses edit/cancel too.
+  const isLocked = !!(userDataById?.data?.isSanctioned || userDataById?.data?.availAppliedAt);
   const [cancelModal, setCancelModal] = useState(false);
   const [cancelRemark, setCancelRemark] = useState("");
   const [cancelError, setCancelError] = useState("");
@@ -329,6 +331,13 @@ const handleDeleteSection = (indexToRemove: number) => {
             Edit/Cancel the Block ID {userDataById?.data.divisionId||formData.id}
           </div>
 
+          {isLocked ? (
+            <div className="bg-red-50 border-2 border-red-600 rounded-xl p-3 mb-4 text-center text-red-700 font-semibold text-[15px]">
+              {userDataById?.data?.availAppliedAt
+                ? "This block has already been applied to the SM, so it cannot be edited or cancelled. Ask the SM to reject it."
+                : "This block has already been sanctioned, so it cannot be edited or cancelled. Use Exit Without Availing (or reject the sanction if you have not accepted it yet)."}
+            </div>
+          ) : (
           <div className="flex gap-3 justify-center mb-4">
             <button
               className="flex-1 max-w-[160px] rounded-xl bg-blue-800 text-white font-bold text-[22px] py-2 border-2 border-gray-800 shadow-sm relative"
@@ -348,6 +357,7 @@ const handleDeleteSection = (indexToRemove: number) => {
               CANCEL
             </button>
           </div>
+          )}
 
           {/* Cancel Modal */}
           {cancelModal && (
